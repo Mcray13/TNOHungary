@@ -20,7 +20,8 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			add_political_power = 20
+			add_stability = 0.10
+			add_war_support = 0.10
 		}
 	}
 
@@ -47,14 +48,34 @@ focus_tree = {
 			focus = HUN_path_selection
 		}
 		completion_reward = {
-			add_political_power = 50
+
 			add_popularity = {
 				ideology = national_socialism
 				popularity = 0.15
 			}
+			add_stability = -0.1
+			add_war_support = 0.1
 		}
 	}
 
+	focus = {
+		id = HUN_free_kun_andras
+		icon = GFX_focus_generic_political_pressure
+		text = HUN_free_kun_andras
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		relative_position_id = HUN_national_socialist_path
+		prerequisite = {
+			focus = HUN_national_socialist_path
+		}
+		completion_reward = {
+			add_political_power = 1
+		}
+	}	
 	focus = {
 		id = HUN_democratic_reforms
 		icon = GFX_focus_generic_democratic_reforms
@@ -77,11 +98,13 @@ focus_tree = {
 			has_government = conservatism
 		}
 		completion_reward = {
-			add_political_power = 50
+
 			add_popularity = {
 				ideology = conservatism
 				popularity = 0.20
 			}
+			add_stability = 0.15
+			add_war_support = -0.10
 		}
 	}
 
@@ -105,14 +128,26 @@ focus_tree = {
 		}
 		available = {
 			has_government = fascism
+			or = {
+				has_country_leader = {
+					name = "Bárdossy László"
+
+				}
+				has_country_leader = {
+					name = "Imrédy Béla"
+
+				}
+			}
+			
 		}
 		
 		completion_reward = {
-			add_political_power = 50
 			add_popularity = {
 				ideology = fascism
 				popularity = 0.15
 			}
+			add_stability = -0.1
+			add_war_support = 0.1
 		}
 	}
 
@@ -136,6 +171,7 @@ focus_tree = {
 				debt_temp = 0.5
 			}
 			econ_national_debt_change = yes
+			add_political_power = -50
 		}
 		
 	}
@@ -271,12 +307,12 @@ focus_tree = {
 		x = 1
 		y = 1
 		completion_reward = {
-			set_temp_variable = {
-				debt_temp = -1.5
-				
-			}
-			econ_national_debt_change = yes
-		 }
+			set_temp_variable = { pus_temp = 1 }
+					econ_pus_change = yes
+					set_temp_variable = { gdp_growth_temp = 0.03 }
+					econ_gdp_growth_change = yes
+		}
+
 		 prerequisite = {
 			focus = HUN_economic_recovery
 		 }
@@ -296,10 +332,11 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			set_temp_variable = {
-				production_temp = 0.5
+				debt_temp = -0.5
 				
 			}
-			econ_production_efficiency_change = yes
+			econ_national_debt_change = yes
+			
 		 }
 		 prerequisite = {
 			focus = HUN_economic_recovery
@@ -422,6 +459,7 @@ focus_tree = {
 				
 			}
 			econ_national_debt_change = yes
+			add_political_power = -50
 		 }
 		 
 	}
@@ -455,6 +493,48 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+		}
+	}
+	focus = {
+		id = HUN_support_businesses
+		icon = GFX_focus_generic_rationing
+		text = HUN_support_businesses
+		cost = 5
+		ai_will_do = {
+				factor = 75
+		}
+		x = -1
+		y = 1
+		relative_position_id = HUN_economic_investment
+		prerequisite = {
+			focus = HUN_economic_investment
+		}
+		completion_reward = {
+			set_temp_variable = {
+				gdp_growth_temp = 0.1
+			}
+			econ_gdp_growth_change = yes
+		}
+	}
+	focus = {
+		id = HUN_create_jobs
+		icon = GFX_focus_generic_rationing
+		text = HUN_create_jobs
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_support_businesses
+		prerequisite = {
+			focus = HUN_support_businesses
+		}
+		completion_reward = {
+			set_temp_variable = {
+				pus_temp = 2
+			}
+			econ_pus_change = yes
 		}
 	}
 }
