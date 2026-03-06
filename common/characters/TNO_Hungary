@@ -3,12 +3,7 @@ characters = {
 
             name = HUN_kun_andras
 
-            portraits = {
-                army = {
-                    large = GFX_portrait_HUN_kun_andras
-                    small = GFX_portrait_HUN_kun_andras_small
-                }
-            }
+            portraits = {army = {large = "gfx/leaders/HUN/Portrait_HUN_Kun_Andras.png"}}
             
             corps_commander = {
                 traits = { trickster militias_officer }
@@ -17,13 +12,8 @@ characters = {
                 defense_skill = 1
                 planning_skill = 1
                 logistics_skill = 1
-                legacy_id = -1
-                visible = {
-                    OR = {
-                        has_government = fascism
+                legacy_id = 0
 
-                    }
-                }
             }
     }
 }
