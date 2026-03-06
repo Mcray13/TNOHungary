@@ -1,0 +1,460 @@
+focus_tree = {
+	id = hungary
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HUN
+		}
+	}
+	default = no
+
+	focus = {
+		id = HUN_path_selection
+		icon = GFX_focus_generic_self_determination
+		text = HUN_path_selection
+		x = 5
+		y = 0
+		cost = 2
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = HUN_national_socialist_path
+		icon = GFX_focus_generic_fascism
+		text = HUN_national_socialist_path
+		relative_position_id = HUN_path_selection
+		x = -4
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 45
+		}
+		available = {
+			has_government = national_socialism
+		}
+		relative_position_id = HUN_path_selection
+		mutually_exclusive = {
+			focus = HUN_democratic_reforms
+			focus = HUN_fascist_path
+		}
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = national_socialism
+				popularity = 0.15
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_democratic_reforms
+		icon = GFX_focus_generic_democratic_reforms
+		text = HUN_democratic_reforms
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		relative_position_id = HUN_path_selection
+		mutually_exclusive = {
+			focus = HUN_national_socialist_path
+			focus = HUN_fascist_path
+		}
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = conservatism
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = conservatism
+				popularity = 0.20
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_fascist_path
+		icon = GFX_focus_generic_fascism
+		text = HUN_fascist_path
+		x = 4
+		y = 1
+		cost = 5
+		mutually_exclusive = {
+			focus = HUN_national_socialist_path
+			focus = HUN_democratic_reforms
+		}
+		ai_will_do = {
+			factor = 35
+		}
+		relative_position_id = HUN_path_selection
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = fascism
+		}
+		
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.15
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_economic_recovery
+		icon = GFX_focus_generic_industry
+		text = HUN_economic_recovery
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 80
+		}
+		relative_position_id = HUN_national_socialist_path
+		prerequisite = {
+			focus = HUN_national_socialist_path
+		}
+		
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 0.5
+			}
+			econ_national_debt_change = yes
+		}
+		
+	}
+	focus = {
+		id = HUN_strengthen_military
+		icon = GFX_focus_generic_military
+		text = HUN_strengthen_military
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_national_socialist_path
+		prerequisite = {
+			focus = HUN_national_socialist_path
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_weapons
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+		}
+
+			add_manpower = 50000
+		}
+	}
+
+	focus = {
+		id = HUN_democratic_consolidation
+		icon = GFX_focus_generic_improve_relations
+		text = HUN_democratic_consolidation
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 70
+		}
+		relative_position_id = HUN_democratic_reforms
+		prerequisite = {
+			focus = HUN_democratic_reforms
+		}
+		completion_reward = {
+			add_political_power = 60
+			improve_relations = {
+				to = ENG
+				value = 50
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_help_the_people
+		icon = GFX_focus_generic_rationing
+		text = HUN_help_the_people
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_democratic_reforms
+		prerequisite = {
+			focus = HUN_democratic_reforms
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_fascist_expansion
+		icon = GFX_focus_generic_aggressive_expansionism
+		text = HUN_fascist_expansion
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 60
+		}
+		relative_position_id = HUN_fascist_path
+		prerequisite = {focus = HUN_fascist_path }
+		prerequisite = {
+			focus = HUN_take_transylvania
+		}
+		completion_reward = {
+			add_war_support = 0.15
+			create_faction = hungarian_empire
+		}
+	}
+
+	focus = {
+		id = HUN_regional_dominance
+		icon = GFX_focus_generic_balkans
+		text = HUN_regional_dominance
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 55
+		}
+		relative_position_id = HUN_fascist_path
+		prerequisite = {
+			focus = HUN_fascist_path
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_war_support = 0.10
+			add_stability = 0.10
+			}
+	}
+
+	focus = {
+		id = HUN_national_socialist_economy
+		icon = GFX_focus_generic_economic_recovery
+		text = HUN_national_socialist_economy
+		cost = 5
+		
+		relative_position_id = HUN_economic_recovery
+		x = 1
+		y = 1
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = -1.5
+				
+			}
+			econ_national_debt_change = yes
+		 }
+		 prerequisite = {
+			focus = HUN_economic_recovery
+		 }
+		 prerequisite = {
+			focus = HUN_strengthen_military
+		}
+	}
+	
+	focus = {
+		id = HUN_stronger_economy
+		icon = GFX_focus_generic_economic_recovery
+		text = HUN_stronger_economy
+		cost = 5
+		
+		relative_position_id = HUN_economic_recovery
+		x = -1
+		y = 1
+		completion_reward = {
+			set_temp_variable = {
+				production_temp = 0.5
+				
+			}
+			econ_production_efficiency_change = yes
+		 }
+		 prerequisite = {
+			focus = HUN_economic_recovery
+		 }
+	}
+
+	focus = {
+		id = HUN_take_slovakia
+		icon = GFX_focus_generic_military_aggression
+		text = HUN_take_slovakia
+		x = 13
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = SLO
+				type = take_state
+				generator = { 886 }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_take_transylvania
+		icon = GFX_focus_generic_military_aggression
+		text = HUN_take_transylvania
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		x = -2
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = ROM
+				type = take_state
+				generator = { 887 888 889 890 891 892 }
+			}
+		}
+
+	}
+
+	focus = {
+		id = HUN_take_banat
+		icon = GFX_focus_generic_military_aggression
+		cost = 5
+		x = 2
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		completion_reward = {
+			declare_war_on = {
+				target = SER
+				type = take_state
+				generator = { 893 894 895 }
+			}
+		}
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+	}
+
+	focus ={
+		id =HUN_take_croatia
+		icon = GFX_focus_generic_military_aggression
+		text = HUN_take_croatia
+		x = 0
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = CRO
+				type = take_state
+				generator = { 896 897 898 }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_economic_investment
+		icon = GFX_focus_generic_expand_gold_mining
+		text = HUN_economic_investment
+		cost = 5
+		
+		
+		x = 14
+		y = 3
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 1
+				
+			}
+			econ_national_debt_change = yes
+		 }
+		 
+	}
+	focus = {
+		id = HUN_industrial_expansion
+		icon = GFX_focus_generic_rationing
+		text = HUN_industrial_expansion
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_economic_investment
+		prerequisite = {
+			focus = HUN_economic_investment
+		}
+
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
