@@ -73,7 +73,7 @@ focus_tree = {
 			focus = HUN_national_socialist_path
 		}
 		completion_reward = {
-			add_political_power = 1
+			add_political_power = 2
 		}
 	}	
 	focus = {

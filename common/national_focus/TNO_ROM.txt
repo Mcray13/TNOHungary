@@ -1,0 +1,37 @@
+focus_tree = {
+	id = romania
+	country = { 
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ROM
+		}
+		
+	}
+	default = no
+
+	focus = {
+		id = ROM_take_transylvania
+		icon = GFX_focus_generic_military_aggression
+		text = ROM_take_transylvania
+		x = 1
+		y = 1
+		relative_position_id = ROM_take_slovakia
+		cost = 10
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = HUN
+				type = take_state
+			}
+		}
+
+	}
+
+}

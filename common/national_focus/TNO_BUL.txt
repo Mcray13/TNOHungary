@@ -1,0 +1,37 @@
+focus_tree = {
+	id = bulgaria
+	country = { 
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BUL
+		}
+		
+	}
+	default = no
+
+	focus = {
+		id = BUL_take_dobrudja
+		icon = GFX_focus_generic_military_aggression
+		text = BUL_take_dobrudja
+		x = 1
+		y = 1
+		relative_position_id = BUL_take_slovakia
+		cost = 15
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = ROM
+				type = take_state
+			}
+		}
+
+	}
+
+}
