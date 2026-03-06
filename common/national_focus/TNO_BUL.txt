@@ -16,7 +16,6 @@ focus_tree = {
 		text = BUL_take_dobrudja
 		x = 1
 		y = 1
-		relative_position_id = BUL_take_slovakia
 		cost = 15
 		ai_will_do = {
 			factor = 100
