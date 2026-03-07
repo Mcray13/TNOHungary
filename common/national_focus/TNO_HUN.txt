@@ -313,9 +313,12 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			set_temp_variable = { pus_temp = 1 }
-					econ_pus_change = yes
-					set_temp_variable = { gdp_growth_temp = 0.03 }
-					econ_gdp_growth_change = yes
+			econ_pus_change = yes
+			set_temp_variable = { gdp_growth_temp = 0.03 }
+			econ_gdp_growth_change = yes
+			remove_ideas = {
+				idea = HUN_German_Fist
+			}
 		}
 
 		 prerequisite = {
@@ -456,8 +459,8 @@ focus_tree = {
 		cost = 5
 		
 		
-		x = 14
-		y = 3
+		x = 18
+		y = 0
 		completion_reward = {
 			set_temp_variable = {
 				debt_temp = 1
@@ -535,6 +538,9 @@ focus_tree = {
 		prerequisite = {
 			focus = HUN_support_businesses
 		}
+		prerequisite = {
+			focus = HUN_industrial_expansion
+		}
 		completion_reward = {
 			set_temp_variable = {
 				pus_temp = 2
@@ -542,4 +548,206 @@ focus_tree = {
 			econ_pus_change = yes
 		}
 	}
+
+	focus = {
+		id = HUN_create_offices
+		icon = GFX_focus_generic_conference
+		text = HUN_create_offices
+		relative_position_id = HUN_create_jobs
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_create_jobs
+		}
+		completion_reward = {
+			set_temp_variable = {
+				pus_temp = 1
+			}
+			econ_pus_change = yes
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = offices
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = offices
+					level = 2
+					instant_build = yes
+				}
+			}
+			 
+			
+		}
+
+	
+	}
+	focus = {
+		id = HUN_fund_schools
+		icon = GFX_focus_generic_education
+		text = HUN_fund_schools
+		relative_position_id = HUN_create_jobs
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_create_jobs
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = schools
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = schools
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_research_slot=1
+			
+		}
+	}
+	focus = {
+		id = HUN_build_prisons
+		icon = GFX_focus_generic_prison
+		text = HUN_build_prisons
+		relative_position_id = HUN_fund_schools
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_fund_schools
+		}
+		prerequisite = {
+			focus = HUN_create_offices
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = prisons
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = prisons
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = HUN_build_hospitals
+		icon = GFX_focus_generic_hospital
+		text = HUN_build_hospitals
+		relative_position_id = HUN_build_prisons
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_build_prisons
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = hospitals
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = hospitals
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+		}
+
+	}
+	focus = {
+		id = HUN_build_barracks
+		icon = GFX_focus_generic_army_doctrines_2
+		text = HUN_build_barracks
+		relative_position_id = HUN_build_prisons
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_build_prisons
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = barracks
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = barracks
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+			add_war_support = +0.05
+		}
+	}
+
+	focus = {
+		id = HUN_expand_our_army
+		icon = GFX_focus_generic_military_industry_2
+		text = HUN_expand_our_army
+		x = 22
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_weapons
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+			}
+			create_unit = {
+				division = "Gyalog Osztaly"
+				owner = HUN
+				count = 2
+				prioritize_location = capital
+				id = gyalog_osztaly
+				army = yes
+			}
+		}
+		
+
+	}
+
 }
