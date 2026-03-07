@@ -73,7 +73,16 @@ focus_tree = {
 			focus = HUN_national_socialist_path
 		}
 		completion_reward = {
-			add_political_power = 2
+			create_corps_commander = {
+				name = "Kun András"
+				picture = "gfx\leaders\HUN\Portrait_HUN_Kun_Andras.png"
+				traits = { trickster }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
 		}
 	}	
 	focus = {
@@ -217,10 +226,6 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 60
-			improve_relations = {
-				to = ENG
-				value = 50
-			}
 		}
 	}
 

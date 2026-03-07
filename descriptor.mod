@@ -1,5 +1,5 @@
 version="1"
-picture="thumbnail2.png"
+picture="thumbnail.png"
 tags={
 	"Alternative History"
 }
