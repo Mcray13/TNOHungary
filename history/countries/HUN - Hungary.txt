@@ -32,7 +32,7 @@ recruit_character = HUN_Lajos_Remenyi_Schneller
 recruit_character = HUN_Vilmos_Nagy
 
 # Generals
-recruit_character = HUN_Kun_Andras
+
 
 add_ideas = {
 	Pakt_Mitstreiter
