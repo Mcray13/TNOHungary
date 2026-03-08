@@ -722,7 +722,7 @@ focus_tree = {
 
 	focus = {
 		id = HUN_expand_our_army
-		icon = GFX_focus_generic_military_industry_2
+		icon = GFX_focus_generic_military_mission
 		text = HUN_expand_our_army
 		x = 22
 		y = 0
@@ -737,14 +737,27 @@ focus_tree = {
 				uses = 2
 				category = infantry_weapons
 			}
-			create_unit = {
-				division = "Gyalog Osztaly"
-				owner = HUN
-				count = 2
-				prioritize_location = capital
-				id = gyalog_osztaly
-				army = yes
+			division_template = {
+				name = "Reserves"
+				division_names_group = HUN_RES_01
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
 			}
+			random_owned_controlled_state = {
+					create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+			}
+			
 		}
 		
 
