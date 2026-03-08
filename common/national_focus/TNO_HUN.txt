@@ -757,10 +757,48 @@ focus_tree = {
 					id = gyalog_osztaly
 				}
 			}
+			random_owned_controlled_state = {
+					create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+				create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+				create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+			}
 			
 		}
 		
 
+	}
+
+	focus = {
+		id = HUN_military_exercises
+		icon = GFX_focus_generic_military_mission_2
+		text = HUN_military_exercises
+		relative_position_id = HUN_expand_our_army
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+
+		completion_reward = {
+			army_experience = +20
+			add_war_support = 0.05
+		}
 	}
 
 }
