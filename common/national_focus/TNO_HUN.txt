@@ -757,13 +757,6 @@ focus_tree = {
 					owner = HUN
 					id = gyalog_osztaly
 				}
-			}
-			random_owned_controlled_state = {
-					create_unit = {
-					division = "name = Reserves division_template = Reserves"
-					owner = HUN
-					id = gyalog_osztaly
-				}
 				create_unit = {
 					division = "name = Reserves division_template = Reserves"
 					owner = HUN

@@ -12,7 +12,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_take_dobrudja
-		icon = GFX_focus_generic_military_aggression
+		icon = GFX_focus_generic_attack_romania
 		text = BUL_take_dobrudja
 		x = 1
 		y = 1

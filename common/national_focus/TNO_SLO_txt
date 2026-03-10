@@ -1,0 +1,31 @@
+focus_tree = {
+    id = slovakia
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = SLO
+        }
+    }
+
+    focus = {
+        id = SLO_take_southern_slovakia
+        icon = GFX_focus_generic_attack_hungary
+        text = SLO_take_southern_slovakia
+        available = {
+            is_in_faction = no
+        }
+        x=0
+        y=0
+        ai_will_do = {
+            factor = 100
+        }
+        cost = 10
+        completion_reward = {
+            declare_war_on = {
+                target = HUN
+                type = take_state
+            }
+        }
+    }
+}

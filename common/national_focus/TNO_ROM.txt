@@ -12,7 +12,7 @@ focus_tree = {
 
 	focus = {
 		id = ROM_take_transylvania
-		icon = GFX_focus_generic_military_aggression
+		icon = GFX_focus_generic_attack_hungary
 		text = ROM_take_transylvania
 		x = 1
 		y = 1
