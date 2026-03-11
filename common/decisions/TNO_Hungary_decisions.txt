@@ -1,0 +1,7 @@
+HUN_state_of_the_reich_category = {
+
+	
+
+		
+	
+}

@@ -68,9 +68,9 @@ focus_tree = {
 		ai_will_do = {
 			factor = 50
 		}
-		relative_position_id = HUN_national_socialist_path
+		relative_position_id = HUN_expand_our_army
 		prerequisite = {
-			focus = HUN_national_socialist_path
+			focus = HUN_expand_our_army
 		}
 		completion_reward = {
 			create_corps_commander = {
@@ -780,7 +780,7 @@ focus_tree = {
 		text = HUN_military_exercises
 		relative_position_id = HUN_expand_our_army
 		x = 1
-		y = 1
+		y = 2
 		cost = 5
 		ai_will_do = {
 			factor = 75

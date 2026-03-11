@@ -7,20 +7,22 @@ focus_tree = {
             tag = SLO
         }
     }
+    default = no
 
     focus = {
         id = SLO_take_southern_slovakia
         icon = GFX_focus_generic_attack_hungary
         text = SLO_take_southern_slovakia
+        
+        x=1
+        y=1
         available = {
             is_in_faction = no
         }
-        x=0
-        y=0
         ai_will_do = {
             factor = 100
         }
-        cost = 10
+        cost = 16
         completion_reward = {
             declare_war_on = {
                 target = HUN
