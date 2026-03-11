@@ -16,6 +16,12 @@ ideas = {
 				political_power_gain = 0.2
 			}
 		}
+		HUN_influence_of_horthy ={
+			picture = generic_pp_unity_bonus
+			modifier = {
+				stability_factor = 0.20
+			}
+		}
 		HUN_Transylvanian_Issue = {
 			on_add = { log = "[GetDateText]: [Root.GetName]: add idea HUN_Transylvanian_Issue" }
 			allowed = {

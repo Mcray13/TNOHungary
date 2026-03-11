@@ -1,4 +1,4 @@
-HUN_state_of_the_reich_category = {
+HUN_power_balance = {
 
 	
 

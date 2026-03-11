@@ -41,6 +41,7 @@ add_ideas = {
 	HUN_Transylvanian_Issue
 	HUN_Social_Upheaval
 	HUN_German_Fist
+	HUN_influence_of_horthy
 
 	### <MINISTERS> ###
 	HUN_Bela_Imredy_hog
