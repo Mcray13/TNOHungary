@@ -10,7 +10,10 @@ HUN_power_balance = {
 	}
 
 	visible = {
-        always = yes
+        has_country_leader = {
+			name = "Horthy István"
+		}
+		has_completed_focus = HUN_free_kun_andras
     }
 
 	priority = 10

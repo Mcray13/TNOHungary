@@ -4,7 +4,7 @@
 
 add_namespace = HUN_skeleton
 add_namespace = HUN_WORLD
-
+add_namespace = HUN_kun
 # HUN_skeleton.1   - Nov  2nd  1963 - Electoral Reform
 # HUN_skeleton.100 - Jan  21st 1964 - Struggle for the Military
 # HUN_skeleton.101 - Mar  23rd 1964 - Imredy Secures Power 
@@ -13,6 +13,33 @@ add_namespace = HUN_WORLD
 # HUN_skeleton.201 - Sept 7th  1965 - Coalitions Form, Chaos in Streets
 # HUN_skeleton.202 - May  20th 1967 - 1967 Elections
 # HUN_skeleton.203 - Oct  15th 1965 - Arrow Cross Coup
+country_event = {
+	id = HUN_kun.1
+	title = HUN_kun.1.t
+	desc = HUN_kun.1.d
+	picture = GFX_report_event_generic_read_write
+
+	trigger = {
+		has_country_flag = {
+			flag = HUN_balance_of_power
+			value = 2
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	option = {
+		name = HUN_kun.1.a
+		
+			set_politics = {
+				ruling_party = national_socialism_2
+			}
+			
+			mark_focus_tree_layout_dirty = yes
+		
+	}
+}
 
 country_event = { # Electoral Reform
 	id = HUN_skeleton.1

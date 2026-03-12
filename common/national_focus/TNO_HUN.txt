@@ -62,7 +62,7 @@ focus_tree = {
 		id = HUN_free_kun_andras
 		icon = GFX_focus_generic_army_attack
 		text = HUN_free_kun_andras
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		ai_will_do = {
@@ -73,18 +73,14 @@ focus_tree = {
 			focus = HUN_expand_our_army
 		}
 		completion_reward = {
-			create_corps_commander = {
-				name = "Kun András"
-				picture = "Portrait_HUN_Kun_Andras.png"
-				traits = { trickster }
-				skill = 1
-				attack_skill = 1
-				defense_skill = 1
-				planning_skill = 1
-				logistics_skill = 1
-				legacy_id = 0
+			set_country_flag = {
+				flag = HUN_balance_of_power
+				value = 0
 			}
+			custom_effect_tooltip = "New decisions will become available"
+			
 		}
+	
 	}	
 	focus = {
 		id = HUN_democratic_reforms
@@ -780,7 +776,7 @@ focus_tree = {
 		text = HUN_military_exercises
 		relative_position_id = HUN_expand_our_army
 		x = 1
-		y = 2
+		y = 1
 		cost = 5
 		ai_will_do = {
 			factor = 75
@@ -792,6 +788,38 @@ focus_tree = {
 		completion_reward = {
 			army_experience = +20
 			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = HUN_esoteric_path
+		icon = GFX_focus_HUN_szent_laszlo_infantry_division
+		relative_position_id = HUN_path_selection
+		cost = 5
+		x = -10
+		y = 1
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_country_leader = {
+				name = "Kun András"
+			}
+		}
+		allow_branch = {
+			has_country_leader = {
+				name = "Kun András"
+			}
+		}
+		completion_reward = { 
+			add_popularity = {
+				ideology = national_socialism_2
+				popularity = 0.3
+			}
+			add_popularity = {
+				ideology = national_socialism
+				popularity = -0.3
+			}
+
 		}
 	}
 

@@ -1,7 +1,47 @@
 HUN_power_balance = {
-
-	
-
+	HUN_add_power_to_kun ={
+		icon = generic_military
+		available ={
+			has_country_flag = {
+				flag = HUN_balance_of_power
+				value <2
+			}
+		}
+		visible = {
+			always = yes
+		}
+		cost = 50
+		complete_effect = {
+			modify_country_flag = {
+				flag = HUN_balance_of_power
+				value = 1
+			}
+			add_stability = -0.05
+			
+			
+		}
+		
+	}
+	HUN_add_power_to_horthy ={
+		icon = generic_military
+		available ={
+			has_country_flag = {
+				flag = HUN_balance_of_power
+				value >-2
+			}
+		}
+		visible = {
+			always = yes
+		}
+		cost = 50
+		complete_effect = {
+			modify_country_flag = {
+				flag = HUN_balance_of_power
+				value = -1
+			}
+			add_stability = 0.05
+		}
+	}
 		
 	
 }

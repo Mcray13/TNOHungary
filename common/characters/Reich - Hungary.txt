@@ -17,25 +17,19 @@ characters = {
 			id = -1
 		}
 	}
-	## generals
-
-    HUN_Kun_Andras = {
-
-            name = HUN_Kun_Andras
-
-            portraits = {army = {large = "gfx/leaders/HUN/Portrait_HUN_Kun_Andras.png"}}
-            
-            corps_commander = {
-                traits = { trickster militias_officer }
-                skill = 1
-                attack_skill = 1
-                defense_skill = 1
-                planning_skill = 1
-                logistics_skill = 1
-                legacy_id = 0
-
-            }
-    }
+	HUN_Kun_Andras = {
+		name = HUN_Kun_Andras
+		portraits = {
+			civilian = { large = "gfx/leaders/HUN/Portrait_HUN_Kun_Andras.png" }
+		}
+		country_leader = {
+			desc = "POLITICS_KUN_ANDRAS_DESC"
+			expire = "1999.1.1"
+			ideology = national_socialism_2_subtype
+			traits = { dictator }
+			id = -1
+		}
+	}
 
 
 	HUN_Janos_Kadar = {
@@ -297,7 +291,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_JOZSEF_MINDSZENTY_DESC"
 			expire = "1982.01.01"
-			ideology = paternalism_provisional_government_subtype
+			ideology = anocracy_provisional_government_subtype
 			traits = {
 			}
 			id = -1
@@ -314,7 +308,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_JENO_GHYCZY_DESC"
 			expire = "1982.01.01"
-			ideology = paternalism_anocracy_subtype
+			ideology = anocracy_subtype
 			traits = {
 			}
 			id = -1
