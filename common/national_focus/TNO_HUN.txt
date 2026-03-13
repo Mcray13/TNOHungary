@@ -62,7 +62,7 @@ focus_tree = {
 		id = HUN_free_kun_andras
 		icon = GFX_focus_generic_army_attack
 		text = HUN_free_kun_andras
-		x = -1
+		x = 0
 		y = 1
 		cost = 5
 		ai_will_do = {
@@ -311,7 +311,7 @@ focus_tree = {
 		completion_reward = {
 			set_temp_variable = { pus_temp = 1 }
 			econ_pus_change = yes
-			set_temp_variable = { gdp_growth_temp = 0.03 }
+			set_temp_variable = { gdp_growth_temp = 0.5 }
 			econ_gdp_growth_change = yes
 			remove_ideas = {
 				idea = HUN_German_Fist
@@ -516,7 +516,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_temp_variable = {
-				gdp_growth_temp = 0.1
+				gdp_growth_temp = 0.3
 			}
 			econ_gdp_growth_change = yes
 		}
@@ -728,12 +728,7 @@ focus_tree = {
 			factor = 75
 		}
 		completion_reward = {
-			add_tech_bonus = {
-				name = infantry_weapons
-				bonus = 0.5
-				uses = 2
-				category = infantry_weapons
-			}
+
 			division_template = {
 				name = "Reserves"
 
@@ -776,7 +771,7 @@ focus_tree = {
 		text = HUN_military_exercises
 		relative_position_id = HUN_expand_our_army
 		x = 1
-		y = 1
+		y = 2
 		cost = 5
 		ai_will_do = {
 			factor = 75
@@ -788,6 +783,131 @@ focus_tree = {
 		completion_reward = {
 			army_experience = +20
 			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = HUN_infantry_research
+		icon = GFX_goal_generic_small_arms
+		text = HUN_infantry_research
+		relative_position_id = HUN_expand_our_army
+		x=-1
+		y=2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+		completion_reward = {
+				add_tech_bonus = {
+					name = infantry_weapons
+					bonus = 0.5
+					uses = 2
+					category = infantry_weapons
+			}
+		}
+	}
+	focus = {
+		id = HUN_artillery_research
+		icon = GFX_goal_generic_army_artillery
+		text = HUN_artillery_research
+		relative_position_id = HUN_infantry_research
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_infantry_research
+		}
+		prerequisite = {
+			focus = HUN_military_exercises
+		}
+		completion_reward = {
+			add_tech_bonus = {
+					name = artillery
+					bonus = 0.5
+					uses = 2
+					category = artillery
+			}
+		}
+	}
+	focus = {
+		id = HUN_tank_research
+		icon = GFX_goal_generic_army_tanks
+		text = HUN_tank_research
+		relative_position_id = HUN_motorized_research
+		x=-1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_motorized_research
+		}
+		prerequisite = {
+			focus = HUN_support_research
+		}
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = armor
+					bonus = 0.5
+					uses = 2
+					category = armor
+			}
+		}
+	}
+	focus = {
+		id = HUN_motorized_research
+		icon = GFX_goal_generic_army_motorized
+		text = HUN_motorized_research
+		relative_position_id = HUN_artillery_research
+		x=1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_artillery_research
+		}
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = motorized_equipment
+					bonus = 0.5
+					uses = 2
+					category = motorized_equipment
+			}
+		}
+	}
+	focus = {
+		id = HUN_support_research
+		icon = GFX_goal_generic_defence
+		text = HUN_support_research
+		relative_position_id = HUN_artillery_research
+		x=-1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_artillery_research
+		}
+		
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = support_equipment
+					bonus = 0.5
+					uses = 2
+					category = support_tech
+			}
 		}
 	}
 	focus = {
