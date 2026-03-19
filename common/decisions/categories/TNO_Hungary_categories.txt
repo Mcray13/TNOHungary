@@ -30,3 +30,14 @@ HUN_purification_of_hungary
 
 	priority = 10
 }
+HUN_improve_hungary 
+{
+	visible_when_empty = yes
+	allowed = {
+		original_tag = HUN
+	}
+	visible = {
+		always = yes
+	}
+	priority = 10
+}

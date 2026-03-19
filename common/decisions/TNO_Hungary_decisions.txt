@@ -101,4 +101,45 @@ HUN_purification_of_hungary = {
 			}
 		}
 	}
+	
+}
+HUN_improve_hungary = {
+	HUN_improve_industry = {
+		ai_will_do = {
+			factor = 15
+		}
+		modifier = {
+			industrial_equipment_monthly_rate = 1
+			industrial_expertise_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 60
+		cost = 50
+	}
+	HUN_improve_poverty_rate = {
+		modifier = {
+			poverty_monthly_rate = 0.2
+		}
+		days_remove = 160
+		days_re_enable = 60
+		cost = 50
+	}
+	HUN_improve_education = {
+		modifier = {
+			academic_base_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 60
+		cost = 50
+	}
+	HUN_improve_healthcare = {
+		modifier = {
+			healthcare_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 60
+		cost = 50
+	}
+	
+	
 }

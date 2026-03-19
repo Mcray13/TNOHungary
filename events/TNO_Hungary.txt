@@ -4,7 +4,7 @@
 
 add_namespace = HUN_skeleton
 add_namespace = HUN_WORLD
-add_namespace = HUN_TNO_HUN
+add_namespace = HUN_TNO
 # HUN_skeleton.1   - Nov  2nd  1963 - Electoral Reform
 # HUN_skeleton.100 - Jan  21st 1964 - Struggle for the Military
 # HUN_skeleton.101 - Mar  23rd 1964 - Imredy Secures Power 
@@ -14,9 +14,9 @@ add_namespace = HUN_TNO_HUN
 # HUN_skeleton.202 - May  20th 1967 - 1967 Elections
 # HUN_skeleton.203 - Oct  15th 1965 - Arrow Cross Coup
 country_event = {
-	id = HUN_TNO_HUN.1
-	title = HUN_TNO_HUN.1.t
-	desc = HUN_TNO_HUN.1.d
+	id = HUN_TNO.1
+	title = HUN_TNO.1.t
+	desc = HUN_TNO.1.d
 	picture = GFX_report_event_generic_read_write
 
 	trigger = {
@@ -26,7 +26,7 @@ country_event = {
 	}
 	fire_only_once = yes
 	option = {
-		name = HUN_TNO_HUN.1.a
+		name = HUN_TNO.1.a
 			
 		
 	}
@@ -41,7 +41,7 @@ country_event = { # Electoral Reform
 		days = 1
 	}
 	immediate = { log = "[GetDateText]: [Root.GetName]: event HUN_skeleton.1" }
-	fire_only_once = no
+	fire_only_once = yes
 	is_triggered_only = yes
 	trigger = {
 		has_country_leader = {
