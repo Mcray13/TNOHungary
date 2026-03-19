@@ -3,7 +3,7 @@ picture="thumbnail.png"
 tags={
 	"Alternative History"
 }
-name="TNOHungary"
+name="TNO - Hungary"
 dependencies={
 	"The New Order: Last Days of Europe"
 	"TNO Requiem"

@@ -16,7 +16,7 @@ focus_tree = {
 		text = ROM_take_transylvania
 		x = 1
 		y = 1
-		cost = 10
+		cost = 7
 		ai_will_do = {
 			factor = 100
 		}

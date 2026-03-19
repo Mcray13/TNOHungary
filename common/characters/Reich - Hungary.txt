@@ -291,7 +291,7 @@ characters = {
 		country_leader = {
 			desc = "POLITICS_JOZSEF_MINDSZENTY_DESC"
 			expire = "1982.01.01"
-			ideology = anocracy_provisional_government_subtype
+			ideology = paternalism_provisional_government_subtype
 			traits = {
 			}
 			id = -1

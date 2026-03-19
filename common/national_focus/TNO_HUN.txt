@@ -58,30 +58,7 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = HUN_free_kun_andras
-		icon = GFX_focus_generic_army_attack
-		text = HUN_free_kun_andras
-		x = 0
-		y = 1
-		cost = 5
-		ai_will_do = {
-			factor = 50
-		}
-		relative_position_id = HUN_expand_our_army
-		prerequisite = {
-			focus = HUN_expand_our_army
-		}
-		completion_reward = {
-			set_country_flag = {
-				flag = HUN_balance_of_power
-				value = 0
-			}
-			custom_effect_tooltip = "New decisions will become available"
-			
-		}
 	
-	}	
 	focus = {
 		id = HUN_democratic_reforms
 		icon = GFX_focus_HUN_elect_a_democratic_king
@@ -102,6 +79,11 @@ focus_tree = {
 		}
 		available = {
 			has_government = conservatism
+		}
+		available = {
+			has_country_leader = {
+				character = HUN_Istvan_Horthy
+			}
 		}
 		completion_reward = {
 
@@ -136,12 +118,10 @@ focus_tree = {
 			has_government = fascism
 			or = {
 				has_country_leader = {
-					name = "Bárdossy László"
-
+					character = HUN_Laszlo_Bardossy
 				}
 				has_country_leader = {
-					name = "Imrédy Béla"
-
+					character = HUN_Bela_Imredy
 				}
 			}
 			
@@ -764,6 +744,30 @@ focus_tree = {
 		
 
 	}
+	focus = {
+		id = HUN_free_kun_andras
+		icon = GFX_focus_generic_army_attack
+		text = HUN_free_kun_andras
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		relative_position_id = HUN_expand_our_army
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+		completion_reward = {
+			set_country_flag = {
+				flag = HUN_balance_of_power
+				value = 0
+			}
+			custom_effect_tooltip = "New decisions will become available"
+			
+		}
+	
+	}	
 
 	focus = {
 		id = HUN_military_exercises
@@ -834,33 +838,7 @@ focus_tree = {
 			}
 		}
 	}
-	focus = {
-		id = HUN_tank_research
-		icon = GFX_goal_generic_army_tanks
-		text = HUN_tank_research
-		relative_position_id = HUN_motorized_research
-		x=-1
-		y=1
-		cost = 5
-		ai_will_do = {
-			factor = 75
-		}
-		prerequisite = {
-			focus = HUN_motorized_research
-		}
-		prerequisite = {
-			focus = HUN_support_research
-		}
-		
-		completion_reward = {
-				add_tech_bonus = {
-					name = armor
-					bonus = 0.5
-					uses = 2
-					category = armor
-			}
-		}
-	}
+	
 	focus = {
 		id = HUN_motorized_research
 		icon = GFX_goal_generic_army_motorized
@@ -911,6 +889,33 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = HUN_tank_research
+		icon = GFX_goal_generic_army_tanks
+		text = HUN_tank_research
+		relative_position_id = HUN_motorized_research
+		x=-1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_motorized_research
+		}
+		prerequisite = {
+			focus = HUN_support_research
+		}
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = armor
+					bonus = 0.5
+					uses = 2
+					category = armor
+			}
+		}
+	}
+	focus = {
 		id = HUN_esoteric_path
 		icon = GFX_focus_HUN_szent_laszlo_infantry_division
 		relative_position_id = HUN_path_selection
@@ -922,12 +927,12 @@ focus_tree = {
 		}
 		available = {
 			has_country_leader = {
-				name = "Kun András"
+				character = HUN_Kun_Andras
 			}
 		}
 		allow_branch = {
 			has_country_leader = {
-				name = "Kun András"
+				character = HUN_Kun_Andras
 			}
 		}
 		completion_reward = { 
@@ -939,6 +944,42 @@ focus_tree = {
 				ideology = national_socialism
 				popularity = -0.3
 			}
+
+		}
+	}
+	focus = {
+		id = HUN_purify_slovakia
+		icon = GFX_focus_generic_attack_slovakia
+		x = 1
+		y = 1
+		cost = 5
+		relative_position_id = HUN_esoteric_path
+		prerequisite = {
+			focus = HUN_esoteric_path
+		}
+		available = {
+			owns_state = 70
+			
+			
+		}
+		completion_reward = {
+			
+		}
+	}
+	focus = {
+		id = HUN_purify_transylvania
+		icon = GFX_focus_GER_subjugate_romanian_economy
+		cost = 5
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = HUN_esoteric_path
+		}
+		available = {
+			owns_state = 83
+		}
+		relative_position_id = HUN_esoteric_path
+		completion_reward = { 
 
 		}
 	}
