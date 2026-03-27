@@ -86,6 +86,13 @@
  HUN_purify_transylvania:0 "Purify Transylvania"
  HUN_purify_slovakia:0 "Purify Slovakia"
 
+ HUN_prepare_for_the_inevitable:0 "Prepare for the inevitable"
+ HUN_construct_the_arpad_line:0 "Construct the Arpad line"
+ HUN_autocratic_path:0 "Autocratic path"
+ HUN_crown_the_regent:0 "Crown the Regent"
+ HUN_deport_the_jews:0 "Deport the jews"
+ 
+
  HUN_TNO.1.t:0 "Kun András coups the government"
  HUN_TNO.1.d:0 "To everyones surprise Kun, the Arrow Cross party and many SS supporter together succesfully couped the government. Horthy was imprisoned and now we are waiting for the new governments orders. Whatever will it be it cant be good."
  HUN_TNO.1.a:0 "What happens now?"
@@ -104,12 +111,16 @@
  HUN_add_power_to_horthy_desc:0 "We need more stability. We must strengthen the influence of our regent."
  
  HUN_purification_of_hungary:0 "Purification of Hungary"
- 
+
  HUN_improve_hungary:0 "Improve Hungary"
 
  HUN_improve_industry:0 "Improve industry"
  HUN_improve_poverty_rate:0 "Improve poverty rate"
  HUN_improve_education:0 "Improve education"
  HUN_improve_healthcare:0 "Improve healthcare"
+ HUN_improve_admin:0 "Improve administration"
  
  HUN_THENEWORDER_DESC:0 "While Hungary could stay in a political limbo for the past 20 years, now time has changed and the country must choose a political path that it can’t deviate from. This hinges on the passing or failure of Horthy’s new electoral law which would prohibit the merge of MEP and MMP causing Imrédy to lose significant influence in the governing of the country. Upon the passing of this law Horthy may stabilize his position as the leader of the country, otherwise he may be removed from power forever. But the passing of the law will certainly provoke some radical reactionaries."
+
+ HUN_for_erdely:0 "For Erdely!"
+ HUN_for_felvidek:0 "For Felvidek!"

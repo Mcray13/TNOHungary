@@ -64,7 +64,7 @@ ideas = {
 			modifier = {
 			}
 		}
-		HUN_for_transylvania = {
+		HUN_for_erdely = {
 			allowed = {
 				always = no
 			}
