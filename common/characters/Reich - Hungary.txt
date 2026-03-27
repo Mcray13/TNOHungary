@@ -1,5 +1,22 @@
 characters = {
 	### HUNGARY
+	## Generals
+	HUN_Lajos_Czinege = {
+		name = HUN_Lajos_Czinege
+		portraits = {
+			army = {
+				large = "gfx/leaders/HUN/Portrait_HUN_Lajos_Czinege.png"
+			}
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		
+	}
 	## Leaders
 	HUN_Istvan_Horthy = {
 		name = HUN_Istvan_Horthy
@@ -356,5 +373,6 @@ characters = {
 			can_be_fired = no
 			ai_will_do = { factor = 0 }
 		}
+		
 	}
 }

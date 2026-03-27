@@ -64,5 +64,38 @@ ideas = {
 			modifier = {
 			}
 		}
+		HUN_for_transylvania = {
+			allowed = {
+				always = no
+			}
+			picture = GFX_focus_attack_romania
+			removal_cost = -1
+			allowed_civil_war = {
+
+				always = yes
+
+			}
+			targeted_modifier = {
+				tag = ROM
+				attack_bonus_against = 0.2
+				defense_bonus_against = 0.2
+			}
+		}
+		HUN_for_felvidek = {
+			allowed = {
+				always = no
+			}
+			picture = GFX_focus_attack_slovakia
+			removal_cost = -1
+			allowed_civil_war = {
+
+				always = yes
+
+			}
+			targeted_modifier = {
+				tag = SLO
+				attack_bonus_against = 0.2
+			}
+		}
 	}
 }

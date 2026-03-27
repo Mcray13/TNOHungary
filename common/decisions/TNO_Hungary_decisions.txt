@@ -113,7 +113,7 @@ HUN_improve_hungary = {
 			industrial_expertise_monthly_rate = 1
 		}
 		days_remove = 160
-		days_re_enable = 60
+		days_re_enable = 0
 		cost = 50
 	}
 	HUN_improve_poverty_rate = {
@@ -121,7 +121,7 @@ HUN_improve_hungary = {
 			poverty_monthly_rate = 0.2
 		}
 		days_remove = 160
-		days_re_enable = 60
+		days_re_enable = 0
 		cost = 50
 	}
 	HUN_improve_education = {
@@ -129,7 +129,7 @@ HUN_improve_hungary = {
 			academic_base_monthly_rate = 1
 		}
 		days_remove = 160
-		days_re_enable = 60
+		days_re_enable = 0
 		cost = 50
 	}
 	HUN_improve_healthcare = {
@@ -137,9 +137,18 @@ HUN_improve_hungary = {
 			healthcare_monthly_rate = 1
 		}
 		days_remove = 160
-		days_re_enable = 60
+		days_re_enable = 0
 		cost = 50
 	}
+	HUN_improve_admin = {
+		modifier = {
+			admin_efficiency_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	
 	
 	
 }

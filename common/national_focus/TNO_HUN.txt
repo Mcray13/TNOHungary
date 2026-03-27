@@ -43,6 +43,7 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = HUN_democratic_reforms
 			focus = HUN_fascist_path
+			focus = HUN_autocratic_path
 		}
 		prerequisite = {
 			focus = HUN_path_selection
@@ -73,6 +74,7 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = HUN_national_socialist_path
 			focus = HUN_fascist_path
+			focus = HUN_autocratic_path
 		}
 		prerequisite = {
 			focus = HUN_path_selection
@@ -106,6 +108,7 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = HUN_national_socialist_path
 			focus = HUN_democratic_reforms
+			focus = HUN_autocratic_path
 		}
 		ai_will_do = {
 			factor = 35
@@ -312,7 +315,7 @@ focus_tree = {
 		text = HUN_stronger_economy
 		cost = 5
 		
-		relative_position_id = HUN_economic_recovery
+		relative_position_id = HUN_national_socialist_economy
 		x = -1
 		y = 1
 		completion_reward = {
@@ -324,8 +327,26 @@ focus_tree = {
 			
 		 }
 		 prerequisite = {
-			focus = HUN_economic_recovery
+			focus = HUN_national_socialist_economy
 		 }
+	}
+	focus = {
+		id = HUN_deport_the_jews
+		icon = GFX_focus_GER_anti_comintern_pact
+		cost = 5
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = HUN_national_socialist_economy
+		}
+		relative_position_id = HUN_national_socialist_economy
+		completion_reward = {
+			add_manpower = -50000
+			add_popularity = {
+				ideology = national_socialism
+				popularity = 0.3
+			}
+		}
 	}
 
 	focus = {
@@ -920,7 +941,7 @@ focus_tree = {
 		icon = GFX_focus_HUN_szent_laszlo_infantry_division
 		relative_position_id = HUN_path_selection
 		cost = 5
-		x = -10
+		x = -12
 		y = 1
 		prerequisite = {
 			focus = HUN_path_selection
@@ -963,7 +984,7 @@ focus_tree = {
 			
 		}
 		completion_reward = {
-			add_stability = -5
+			add_stability = -0.05
 		}
 	}
 	focus = {
@@ -980,8 +1001,493 @@ focus_tree = {
 		}
 		relative_position_id = HUN_esoteric_path
 		completion_reward = { 
-			add_stability = -5
+			add_stability = -0.05
 		}
 	}
+
+	focus = {
+		id = HUN_autocratic_path
+		icon = GFX_focus_hun_elect_a_king
+		cost = x
+		relative_position_id = HUN_path_selection
+		x = -8
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = despotism
+		}
+		mutually_exclusive = {
+			focus = HUN_democratic_reforms
+			focus = HUN_fascist_path
+			focus = HUN_national_socialist_path
+		}
+		completion_reward = { 
+			add_stability = 0.2
+			add_war_support = 0.2
+			add_popularity = {
+				ideology = despotism
+				popularity = 0.2
+			}
+		}
+	}
+	focus = {
+		id = HUN_crown_the_regent
+		icon = GFX_focus_hun_elect_a_king
+		cost = x
+		relative_position_id = HUN_autocratic_path
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_autocratic_path
+		}
+		
+		completion_reward = { 
+			add_stability = 0.2
+			
+			
+		}
+	}
+	focus = {
+		id = HUN_prepare_for_the_inevitable
+		icon = GFX_focus_HUN_the_szekel_command
+		cost = 5
+		x = 26
+		y = 0
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 1.0
+			}
+			econ_national_debt_change = yes
+		 }
+	}
+	focus = {
+		id = HUN_construct_the_arpad_line
+		icon = GFX_goal_fortify_the_westwall
+		x = 1
+		y = 1
+		relative_position_id = HUN_prepare_for_the_inevitable
+		cost = 15
+		prerequisite = {
+			focus = HUN_prepare_for_the_inevitable
+		}
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			73 = {
+				is_fully_controlled_by = ROOT
+			}
+			76 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			
+			army_experience = 25
+
+			
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = HUN_construct_the_arpad_line_tt
+
+			hidden_effect = {
+					
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 18187
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 18187
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 727
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 727
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9685
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9685
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 711
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 711
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3689
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 3689
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9668
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9668
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 18169
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 18169
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9670
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9670
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 16161
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 16161
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9672
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9672
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 6711
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 6711
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 6714
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 6714
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3709
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 3709
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3696
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 3696
+						}
+					}
+				}
+				IF = {
+					limit = {
+						154 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 11659
+							}
+						}
+					}
+
+					154 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 11659
+						}
+					}
+				}
+				IF = {
+					limit = {
+						711 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9656
+							}
+						}
+					}
+
+					711 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 9656
+						}
+					}
+				}
+				IF = {
+					limit = {
+						711 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 679
+							}
+						}
+					}
+
+					711 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 679
+						}
+					}
+				}
+			}
+
+
+		}
+	}
+	focus = {
+		id = HUN_for_felvidek
+		icon = GFX_focus_generic_attack_slovakia
+		cost = 5
+		x = -1
+		y = 1
+		relative_position_id = HUN_prepare_for_the_inevitable
+		prerequisite = {
+			focus = HUN_prepare_for_the_inevitable
+		}
+		completion_reward = { 
+				add_ideas = HUN_for_felvidek
+		}
+	}
+	focus = {
+		id = HUN_for_erdely
+		icon = GFX_focus_generic_attack_romania
+		cost = 5
+		x = 1
+		y = 1
+		relative_position_id = HUN_for_felvidek
+		prerequisite = {
+			focus = HUN_for_felvidek
+			
+		}
+		prerequisite = {
+			focus = HUN_construct_the_arpad_line
+		}
+		completion_reward = { 
+			add_ideas = HUN_for_transylvania
+		}
+	}
+	
 
 }
