@@ -1,0 +1,59 @@
+focus_tree = {
+	id = bulgaria
+	country = { 
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BUL
+		}
+		
+	}
+	default = no
+
+	focus = {
+		id = BUL_take_dobrudja
+		icon = GFX_focus_generic_attack_romania
+		text = BUL_take_dobrudja
+		x = 1
+		y = 1
+		cost = 15
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = ROM
+				type = take_state
+			}
+		}
+
+	}
+
+
+
+focus = {
+		id = BUL_guardian_of_the_balkans
+		icon = focus_BUL_bulgarian_administration_of_the_balkans
+		text = BUL_guardian_of_the_balkans
+		x = 2
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {		 {
+				add_army_experience = 25
+			     army_attack_factor = 0.15}
+		}
+
+	}
+
+}
