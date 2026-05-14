@@ -1,0 +1,43 @@
+HUN_power_balance = {
+	visible_when_empty = yes
+
+	allowed = {
+		original_tag = HUN
+	}
+
+	visible = {
+        has_country_leader = {
+			name = "Horthy István"
+		}
+		has_completed_focus = HUN_free_kun_andras
+    }
+
+	priority = 10
+}
+
+
+HUN_purification_of_hungary
+{
+	visible_when_empty = yes
+	allowed = {
+		original_tag = HUN
+	}
+	visible = {
+		has_country_leader = {
+			name = "Kun András"
+		}
+	}
+
+	priority = 10
+}
+HUN_improve_hungary 
+{
+	visible_when_empty = yes
+	allowed = {
+		original_tag = HUN
+	}
+	visible = {
+		always = yes
+	}
+	priority = 10
+}

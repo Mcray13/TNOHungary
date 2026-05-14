@@ -1,0 +1,126 @@
+﻿l_english:
+ HUN_path_selection:0 "The Future of Hungary"
+ HUN_path_selection_desc:0 "While Hungary could stay in a political limbo for the past 20 years, now time has changed and the country must choose a political path that it can’t deviate from. This hinges on the passing or failure of Horthy’s new electoral law which would prohibit the merge of MEP and MMP causing Imrédy to lose significant influence in the governing of the country. Upon the passing of this law Horthy may stabilize his position as the leader of the country, otherwise he may be removed from power forever. But the passing of the law will certainly provoke some radical reactionaries."
+ 
+ HUN_national_socialist_path:0 "National Socialist Path"
+ HUN_national_socialist_path_desc:0 "Embrace national socialism and strengthen Hungary as a regional power."
+ 
+ HUN_democratic_reforms:0 "Democratic Reforms"
+ HUN_democratic_reforms_desc:0 "Establish a conservative government and strengthen democratic values."
+ 
+ HUN_fascist_path:0 "Fascist Path"
+ HUN_fascist_path_desc:0 "Embrace fascism and expand Hungarian power in the region."
+ 
+ HUN_economic_recovery:0 "Economic Recovery"
+ HUN_economic_recovery_desc:0 "We are going to rebuild Hungary's industry and restore prosperity."
+ 
+ HUN_strengthen_military:0 "Strengthen Military"
+ HUN_strengthen_military_desc:0 "Modernize the Hungarian armed forces."
+ 
+ HUN_democratic_consolidation:0 "Democratic Consolidation"
+ HUN_democratic_consolidation_desc:0 "Strengthen conservative institutions and foreign ties."
+ 
+ HUN_industrial_expansion:0 "Industrial Expansion"
+ HUN_industrial_expansion_desc:0 "It is necessary for our economy to grow if we want fulfill our destiny. We will invest into our infrastructure for better productivity."
+ 
+ HUN_fascist_expansion:0 "Fascist Expansion"
+ HUN_fascist_expansion_desc:0 "With our ancestral lands secured we have enough prestige to make a faction ourselves and be at the table of the great powers."
+ 
+ HUN_regional_dominance:0 "Regional Dominance"
+ HUN_regional_dominance_desc:0 "Our destiny is to dominate Carpathia and the Balkans. We will achieve this goal whatever it takes."
+ 
+ HUN_take_slovakia:0 "Take Slovakia"
+ HUN_take_slovakia_desc:0 "Slovakia was an integral part of the historical Kingdom of Hungary for hundreds of years, however the Treaty of Trianon separated it and it became a part of Czechoslovakia. The broken kingdom tried to restore its’s former borders in the interwar period and aimed to bring Slovakia back to the fold as well, but it ultimately failed and only gained the southern parts of the region and the mountainous Transcarpathia. During the dismantling of Czechoslovakia Slovakia became it’s own country and was subjugated to the Reich and this became the the new status quo in the region. But now that Germany is in a civil war and cannot defend it’s client states the time has come for Hungary to put an end to this country and establish it’s dominance in the region. But it is guaranteed that the Kingdom of Romania will not just sit back and watch this neo revisionist move and will mobilize and may declare war on Hungary."
+
+
+ HUN_take_transylvania:0 "Take Transylvania"
+ HUN_take_transylvania_desc:0 "With tensions rising in Transylvania it is inevitable that there will be a war between the Hungarians and Romanians. We must strike first and take them by surprise."
+
+ HUN_take_banat:0 "Take Banat"
+ HUN_take_banat_desc:0 "The West Banat region is a wide mix of cultures and obvious cultural dominance cannot be observed. Because of this during the second world war Germany decided that it will not grant it to Hungary or Romania but occupy it itself. After the war the territory became a part of the Independent State of Serbia and still is. And now that the master of Serbia is distracted by it’s own civil war and the Serbs  are undefended Hungary can take the region and make it part of the kingdom as it was before."
+ 
+ HUN_take_croatia:0 "Take Croatia"
+ HUN_take_croatia_desc:0 "The Croatians have been under our personal union for centuries. It is time that they return to this status." 
+
+ HUN_national_socialist_economy:0 "National socialist economy"
+ HUN_national_socialist_economy_desc:0 "We are going to implement an economy based on corporatism. The elite and the working class will work together for Hungary. No more dirty communists and no more dirty capitalists."
+
+ HUN_free_kun_andras:0 "Free Kun András"
+ HUN_free_kun_andras_desc:0 "Kun András was a Roman Catholic priest of the Franciscan Order. During the West Russian Revolutionary Front war he decided to take matters into his own hands and massacred the jews in Budapest. His orders were the following: In the name of Christ - fire! After the events he tried to coup the government. This attempt failed and he was arrested. He is a staunch supporter of national socialism and if we free him his men could be a useful tool for us."
+
+ hungarian_empire:0 "Hungarian Empire"
+
+ HUN_help_the_people:0 "Help the people"
+
+ HUN_stronger_economy:0 "A stronger economy"
+
+ HUN_economic_investment:0 "Economic investment"
+
+ HUN_support_businesses:0 "Support businesses"
+
+ HUN_create_jobs:0 "Create jobs"
+
+ HUN_fund_schools:0 "Fund schools"
+
+ HUN_create_offices:0 "Create offices"
+
+ HUN_build_prisons:0 "Build prisons"
+
+ HUN_build_hospitals:0 "Build hospitals"
+
+ HUN_build_barracks:0 "Build barracks"
+
+ HUN_expand_our_army:0 "Expand our army"
+
+ HUN_military_exercises:0 "Military exercises"
+
+ HUN_esoteric_path:0 "Esoteric Path"
+
+ HUN_infantry_research:0 "Infantry research"
+
+ HUN_artillery_research:0 "Artillery research"
+ HUN_motorized_research:0 "Motorized research"
+ HUN_tank_research:0 "Tank research"
+ HUN_support_research:0 "Support equipment research"
+
+ HUN_purify_transylvania:0 "Purify Transylvania"
+ HUN_purify_slovakia:0 "Purify Slovakia"
+
+ HUN_prepare_for_the_inevitable:0 "Prepare for the inevitable"
+ HUN_construct_the_arpad_line:0 "Construct the Arpad line"
+ HUN_autocratic_path:0 "Autocratic path"
+ HUN_crown_the_regent:0 "Crown the Regent"
+ HUN_deport_the_jews:0 "Deport the jews"
+ 
+
+ HUN_TNO.1.t:0 "Kun András coups the government"
+ HUN_TNO.1.d:0 "To everyones surprise Kun, the Arrow Cross party and many SS supporter together succesfully couped the government. Horthy was imprisoned and now we are waiting for the new governments orders. Whatever will it be it cant be good."
+ HUN_TNO.1.a:0 "What happens now?"
+
+ HUN_Kun_Andras:0 "Kun András"
+ HUN_Kun_Andras_desc:0 "Kun András was a Roman Catholic priest of the Franciscan Order. During the West Russian Revolutionary Front war he decided to take matters into his own hands and massacred the jews in Budapest. His orders were the following: In the name of Christ - fire! After the events he tried to coup the government and he was arrested. However now that he is in charge he will transfrom Hungary into a staunch catholic state. He deeply believes that Hungary has lost its patron saint the Virgin Mary. And she will only return once Hungary becomes faithful again to its faith. It is Kun's task to cleanse Hungary from all the evils so our Blessed Lady will no longer weep."
+ 
+ HUN_national_socialism_2_party:0 "SZP"
+ HUN_national_socialism_2_party_long:0 "Saints party"
+ 
+ HUN_power_balance:0 "Power balance"
+
+ HUN_add_power_to_kun:0 "Add power to Kun"
+ HUN_add_power_to_kun_desc:0 "It is clear that there must be a regime change. Perhaps if we give Kun enough men he will achieve that."
+ HUN_add_power_to_horthy:0 "Add power to Horthy"
+ HUN_add_power_to_horthy_desc:0 "We need more stability. We must strengthen the influence of our regent."
+ 
+ HUN_purification_of_hungary:0 "Purification of Hungary"
+
+ HUN_improve_hungary:0 "Improve Hungary"
+
+ HUN_improve_industry:0 "Improve industry"
+ HUN_improve_poverty_rate:0 "Improve poverty rate"
+ HUN_improve_education:0 "Improve education"
+ HUN_improve_healthcare:0 "Improve healthcare"
+ HUN_improve_admin:0 "Improve administration"
+ 
+ HUN_THENEWORDER_DESC:0 "While Hungary could stay in a political limbo for the past 20 years, now time has changed and the country must choose a political path that it can’t deviate from. This hinges on the passing or failure of Horthy’s new electoral law which would prohibit the merge of MEP and MMP causing Imrédy to lose significant influence in the governing of the country. Upon the passing of this law Horthy may stabilize his position as the leader of the country, otherwise he may be removed from power forever. But the passing of the law will certainly provoke some radical reactionaries."
+
+ HUN_for_erdely:0 "For Erdely!"
+ HUN_for_felvidek:0 "For Felvidek!"

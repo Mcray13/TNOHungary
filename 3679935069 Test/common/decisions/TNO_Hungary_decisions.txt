@@ -1,0 +1,154 @@
+HUN_power_balance = {
+	HUN_add_power_to_kun ={
+		icon = generic_military
+		available ={
+			has_country_flag = {
+				flag = HUN_balance_of_power
+				value <2
+			}
+		}
+		visible = {
+			always = yes
+		}
+		cost = 50
+		complete_effect = {
+			modify_country_flag = {
+				flag = HUN_balance_of_power
+				value = 1
+			}
+			add_stability = -0.05
+			
+			
+		}
+		
+	}
+	HUN_coup_horthy ={
+		icon = generic_military
+		available ={
+			has_country_flag = {
+				flag = HUN_balance_of_power
+				value =2
+			}
+		}
+		visible = {
+			always = yes
+		}
+		cost = 50
+		complete_effect = {
+			set_politics = {
+				ruling_party = national_socialism_2
+			}
+			country_event = {
+				id = HUN_TNO_HUN.1
+				days = 1
+			}
+			mark_focus_tree_layout_dirty = yes
+			
+			
+		}
+		
+	}
+	HUN_add_power_to_horthy ={
+		icon = generic_military
+		available ={
+			has_country_flag = {
+				flag = HUN_balance_of_power
+				value >-2
+			}
+		}
+		visible = {
+			always = yes
+		}
+		cost = 50
+		complete_effect = {
+			modify_country_flag = {
+				flag = HUN_balance_of_power
+				value = -1
+			}
+			add_stability = 0.05
+		}
+	}
+		
+	
+}
+
+HUN_purification_of_hungary = {
+	HUN_purify_slovakia = {
+		icon = generic_military
+		available = {
+			controls_state = 70
+		}
+		visible = {
+			has_completed_focus = HUN_purify_slovakia
+		}
+		complete_effect = {
+			70 = {
+				add_manpower = -20000
+			}
+		}
+	}
+	HUN_purify_transylvania = {
+		icon = generic_military
+		available = {
+			controls_state = 70
+		}
+		visible = {
+			has_completed_focus = HUN_purify_transylvania
+		}
+		complete_effect = {
+			83 = {
+				add_manpower = -20000
+			}
+		}
+	}
+	
+}
+HUN_improve_hungary = {
+	HUN_improve_industry = {
+		ai_will_do = {
+			factor = 15
+		}
+		modifier = {
+			industrial_equipment_monthly_rate = 1
+			industrial_expertise_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	HUN_improve_poverty_rate = {
+		modifier = {
+			poverty_monthly_rate = 0.2
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	HUN_improve_education = {
+		modifier = {
+			academic_base_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	HUN_improve_healthcare = {
+		modifier = {
+			healthcare_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	HUN_improve_admin = {
+		modifier = {
+			admin_efficiency_monthly_rate = 1
+		}
+		days_remove = 160
+		days_re_enable = 0
+		cost = 50
+	}
+	
+	
+	
+}

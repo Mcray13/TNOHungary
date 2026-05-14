@@ -1,0 +1,1495 @@
+focus_tree = {
+	id = hungary
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HUN
+		}
+	}
+	default = no
+
+	focus = {
+		id = HUN_path_selection
+		icon = GFX_focus_HUN_carrying_on_arpads_legacy
+		text = HUN_path_selection
+		x = 5
+		y = 0
+		cost = 2
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = HUN_national_socialist_path
+		icon = GFX_focus_HUN_wherever_the_cross_points
+		text = HUN_national_socialist_path
+		relative_position_id = HUN_path_selection
+		x = -4
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 45
+		}
+		available = {
+			has_government = national_socialism
+		}
+		relative_position_id = HUN_path_selection
+		mutually_exclusive = {
+			focus = HUN_democratic_reforms
+			focus = HUN_fascist_path
+			focus = HUN_autocratic_path
+		}
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		completion_reward = {
+
+			add_popularity = {
+				ideology = national_socialism
+				popularity = 0.15
+			}
+			add_stability = -0.1
+			add_war_support = 0.1
+		}
+	}
+
+	
+	focus = {
+		id = HUN_democratic_reforms
+		icon = GFX_focus_HUN_elect_a_democratic_king
+		text = HUN_democratic_reforms
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		relative_position_id = HUN_path_selection
+		mutually_exclusive = {
+			focus = HUN_national_socialist_path
+			focus = HUN_fascist_path
+			focus = HUN_autocratic_path
+		}
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = conservatism
+		}
+		available = {
+			has_country_leader = {
+				character = HUN_Istvan_Horthy
+			}
+		}
+		completion_reward = {
+
+			add_popularity = {
+				ideology = conservatism
+				popularity = 0.20
+			}
+			add_stability = 0.15
+			add_war_support = -0.10
+		}
+	}
+
+	focus = {
+		id = HUN_fascist_path
+		icon = GFX_focus_generic_fascism
+		text = HUN_fascist_path
+		x = 4
+		y = 1
+		cost = 5
+		mutually_exclusive = {
+			focus = HUN_national_socialist_path
+			focus = HUN_democratic_reforms
+			focus = HUN_autocratic_path
+		}
+		ai_will_do = {
+			factor = 35
+		}
+		relative_position_id = HUN_path_selection
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = fascism
+			or = {
+				has_country_leader = {
+					character = HUN_Laszlo_Bardossy
+				}
+				has_country_leader = {
+					character = HUN_Bela_Imredy
+				}
+			}
+			
+		}
+		
+		completion_reward = {
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.15
+			}
+			add_stability = -0.1
+			add_war_support = 0.1
+		}
+	}
+
+	focus = {
+		id = HUN_economic_recovery
+		icon = GFX_focus_generic_industry
+		text = HUN_economic_recovery
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 80
+		}
+		relative_position_id = HUN_national_socialist_path
+		prerequisite = {
+			focus = HUN_national_socialist_path
+		}
+		
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 0.5
+			}
+			econ_national_debt_change = yes
+			add_political_power = -50
+		}
+		
+	}
+	focus = {
+		id = HUN_strengthen_military
+		icon = GFX_focus_generic_military_industry
+		text = HUN_strengthen_military
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_national_socialist_path
+		prerequisite = {
+			focus = HUN_national_socialist_path
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_weapons
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+		}
+
+			add_manpower = 50000
+		}
+	}
+
+	focus = {
+		id = HUN_democratic_consolidation
+		icon = GFX_focus_generic_democratic_europe
+		text = HUN_democratic_consolidation
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 70
+		}
+		relative_position_id = HUN_democratic_reforms
+		prerequisite = {
+			focus = HUN_democratic_reforms
+		}
+		completion_reward = {
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = HUN_help_the_people
+		icon = GFX_focus_generic_social_democracy
+		text = HUN_help_the_people
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_democratic_reforms
+		prerequisite = {
+			focus = HUN_democratic_reforms
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_fascist_expansion
+		icon = GFX_focus_HUN_reenlist_the_sich_riflemen
+		text = HUN_fascist_expansion
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 60
+		}
+		relative_position_id = HUN_fascist_path
+		prerequisite = {focus = HUN_fascist_path }
+		prerequisite = {
+			focus = HUN_take_transylvania
+		}
+		completion_reward = {
+			add_war_support = 0.15
+			create_faction = hungarian_empire
+		}
+	}
+
+	focus = {
+		id = HUN_regional_dominance
+		icon = GFX_focus_HUN_proclaim_greater_hungary
+		text = HUN_regional_dominance
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 55
+		}
+		relative_position_id = HUN_fascist_path
+		prerequisite = {
+			focus = HUN_fascist_path
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_war_support = 0.10
+			add_stability = 0.10
+			}
+	}
+
+	focus = {
+		id = HUN_national_socialist_economy
+		icon = GFX_focus_generic_economic_recovery
+		text = HUN_national_socialist_economy
+		cost = 5
+		
+		relative_position_id = HUN_economic_recovery
+		x = 1
+		y = 1
+		completion_reward = {
+			set_temp_variable = { pus_temp = 1 }
+			econ_pus_change = yes
+			set_temp_variable = { gdp_growth_temp = 0.5 }
+			econ_gdp_growth_change = yes
+			remove_ideas = {
+				idea = HUN_German_Fist
+			}
+		}
+
+		 prerequisite = {
+			focus = HUN_economic_recovery
+		 }
+		 prerequisite = {
+			focus = HUN_strengthen_military
+		}
+	}
+	
+	focus = {
+		id = HUN_stronger_economy
+		icon = GFX_focus_generic_economic_recovery
+		text = HUN_stronger_economy
+		cost = 5
+		
+		relative_position_id = HUN_national_socialist_economy
+		x = -1
+		y = 1
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = -0.5
+				
+			}
+			econ_national_debt_change = yes
+			
+		 }
+		 prerequisite = {
+			focus = HUN_national_socialist_economy
+		 }
+	}
+	focus = {
+		id = HUN_deport_the_jews
+		icon = GFX_focus_GER_anti_comintern_pact
+		cost = 5
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = HUN_national_socialist_economy
+		}
+		relative_position_id = HUN_national_socialist_economy
+		completion_reward = {
+			add_manpower = -50000
+			add_popularity = {
+				ideology = national_socialism
+				popularity = 0.3
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_take_slovakia
+		icon = GFX_focus_generic_attack_slovakia
+		text = HUN_take_slovakia
+		x = 13
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = SLO
+				type = take_state
+				generator = { 886 }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_take_transylvania
+		icon = GFX_focus_YUG_autonomous_transylvania
+		text = HUN_take_transylvania
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		x = -2
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = ROM
+				type = take_state
+				generator = { 887 888 889 890 891 892 }
+			}
+		}
+
+	}
+
+	focus = {
+		id = HUN_take_banat
+		icon = GFX_focus_generic_attack_yugoslavia
+		cost = 5
+		x = 2
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		completion_reward = {
+			declare_war_on = {
+				target = SER
+				type = take_state
+				generator = { 893 894 895 }
+			}
+		}
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+	}
+
+	focus ={
+		id =HUN_take_croatia
+		icon = GFX_focus_YUG_banovina_of_croatia
+		text = HUN_take_croatia
+		x = 0
+		y = 1
+		relative_position_id = HUN_take_slovakia
+		prerequisite = {
+			focus = HUN_take_slovakia
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = {
+			is_in_faction = no
+		}
+		completion_reward = {
+			declare_war_on = {
+				target = CRO
+				type = take_state
+				generator = { 896 897 898 }
+			}
+		}
+	}
+
+	focus = {
+		id = HUN_economic_investment
+		icon = GFX_focus_generic_expand_gold_mining
+		text = HUN_economic_investment
+		cost = 5
+		
+		
+		x = 18
+		y = 0
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 1
+				
+			}
+			econ_national_debt_change = yes
+			add_political_power = -50
+		 }
+		 
+	}
+	focus = {
+		id = HUN_industrial_expansion
+		icon = GFX_focus_generic_industry_2
+		text = HUN_industrial_expansion
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_economic_investment
+		prerequisite = {
+			focus = HUN_economic_investment
+		}
+
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = HUN_support_businesses
+		icon = GFX_focus_generic_industry_1
+		text = HUN_support_businesses
+		cost = 5
+		ai_will_do = {
+				factor = 75
+		}
+		x = -1
+		y = 1
+		relative_position_id = HUN_economic_investment
+		prerequisite = {
+			focus = HUN_economic_investment
+		}
+		completion_reward = {
+			set_temp_variable = {
+				gdp_growth_temp = 0.3
+			}
+			econ_gdp_growth_change = yes
+		}
+	}
+	focus = {
+		id = HUN_create_jobs
+		icon = GFX_focus_generic_industry_3
+		text = HUN_create_jobs
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		relative_position_id = HUN_support_businesses
+		prerequisite = {
+			focus = HUN_support_businesses
+		}
+		prerequisite = {
+			focus = HUN_industrial_expansion
+		}
+		completion_reward = {
+			set_temp_variable = {
+				pus_temp = 2
+			}
+			econ_pus_change = yes
+		}
+	}
+
+	focus = {
+		id = HUN_create_offices
+		icon = GFX_focus_generic_conference
+		text = HUN_create_offices
+		relative_position_id = HUN_create_jobs
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_create_jobs
+		}
+		completion_reward = {
+			set_temp_variable = {
+				pus_temp = 1
+			}
+			econ_pus_change = yes
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = offices
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = offices
+					level = 2
+					instant_build = yes
+				}
+			}
+			 
+			
+		}
+
+	
+	}
+	focus = {
+		id = HUN_fund_schools
+		icon = GFX_focus_generic_education
+		text = HUN_fund_schools
+		relative_position_id = HUN_create_jobs
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_create_jobs
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = schools
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = schools
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_research_slot=1
+			
+		}
+	}
+	focus = {
+		id = HUN_build_prisons
+		icon = GFX_focus_generic_prison
+		text = HUN_build_prisons
+		relative_position_id = HUN_fund_schools
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_fund_schools
+		}
+		prerequisite = {
+			focus = HUN_create_offices
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = prisons
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = prisons
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = HUN_build_hospitals
+		icon = GFX_focus_generic_hospital
+		text = HUN_build_hospitals
+		relative_position_id = HUN_build_prisons
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_build_prisons
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = hospitals
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = hospitals
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+		}
+
+	}
+	focus = {
+		id = HUN_build_barracks
+		icon = GFX_focus_generic_army_doctrines_2
+		text = HUN_build_barracks
+		relative_position_id = HUN_build_prisons
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_build_prisons
+		}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = barracks
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = barracks
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_stability = +0.05
+			add_war_support = +0.05
+		}
+	}
+
+	focus = {
+		id = HUN_expand_our_army
+		icon = GFX_focus_generic_military_mission
+		text = HUN_expand_our_army
+		x = 22
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		completion_reward = {
+
+			division_template = {
+				name = "Reserves"
+
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			random_owned_controlled_state = {
+					create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+				create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+				create_unit = {
+					division = "name = Reserves division_template = Reserves"
+					owner = HUN
+					id = gyalog_osztaly
+				}
+			}
+			
+		}
+		
+
+	}
+	focus = {
+		id = HUN_free_kun_andras
+		icon = GFX_focus_generic_army_attack
+		text = HUN_free_kun_andras
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		relative_position_id = HUN_expand_our_army
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+		completion_reward = {
+			set_country_flag = {
+				flag = HUN_balance_of_power
+				value = 0
+			}
+			custom_effect_tooltip = "New decisions will become available"
+			
+		}
+	
+	}	
+
+	focus = {
+		id = HUN_military_exercises
+		icon = GFX_focus_generic_military_academy
+		text = HUN_military_exercises
+		relative_position_id = HUN_expand_our_army
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+
+		completion_reward = {
+			army_experience = +20
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = HUN_infantry_research
+		icon = GFX_goal_generic_small_arms
+		text = HUN_infantry_research
+		relative_position_id = HUN_expand_our_army
+		x=-1
+		y=2
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_expand_our_army
+		}
+		completion_reward = {
+				add_tech_bonus = {
+					name = infantry_weapons
+					bonus = 0.5
+					uses = 2
+					category = infantry_weapons
+			}
+		}
+	}
+	focus = {
+		id = HUN_artillery_research
+		icon = GFX_goal_generic_army_artillery
+		text = HUN_artillery_research
+		relative_position_id = HUN_infantry_research
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_infantry_research
+		}
+		prerequisite = {
+			focus = HUN_military_exercises
+		}
+		completion_reward = {
+			add_tech_bonus = {
+					name = artillery
+					bonus = 0.5
+					uses = 2
+					category = artillery
+			}
+		}
+	}
+	
+	focus = {
+		id = HUN_motorized_research
+		icon = GFX_goal_generic_army_motorized
+		text = HUN_motorized_research
+		relative_position_id = HUN_artillery_research
+		x=1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_artillery_research
+		}
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = motorized_equipment
+					bonus = 0.5
+					uses = 2
+					category = motorized_equipment
+			}
+		}
+	}
+	focus = {
+		id = HUN_support_research
+		icon = GFX_goal_generic_defence
+		text = HUN_support_research
+		relative_position_id = HUN_artillery_research
+		x=-1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_artillery_research
+		}
+		
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = support_equipment
+					bonus = 0.5
+					uses = 2
+					category = support_tech
+			}
+		}
+	}
+	focus = {
+		id = HUN_tank_research
+		icon = GFX_goal_generic_army_tanks
+		text = HUN_tank_research
+		relative_position_id = HUN_motorized_research
+		x=-1
+		y=1
+		cost = 5
+		ai_will_do = {
+			factor = 75
+		}
+		prerequisite = {
+			focus = HUN_motorized_research
+		}
+		prerequisite = {
+			focus = HUN_support_research
+		}
+		
+		completion_reward = {
+				add_tech_bonus = {
+					name = armor
+					bonus = 0.5
+					uses = 2
+					category = armor
+			}
+		}
+	}
+	focus = {
+		id = HUN_esoteric_path
+		icon = GFX_focus_HUN_szent_laszlo_infantry_division
+		relative_position_id = HUN_path_selection
+		cost = 5
+		x = -12
+		y = 1
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_country_leader = {
+				character = HUN_Kun_Andras
+			}
+		}
+		allow_branch = {
+			has_country_leader = {
+				character = HUN_Kun_Andras
+			}
+		}
+		completion_reward = { 
+			add_popularity = {
+				ideology = national_socialism_2
+				popularity = 0.3
+			}
+			add_popularity = {
+				ideology = national_socialism
+				popularity = -0.3
+			}
+
+		}
+	}
+	focus = {
+		id = HUN_purify_slovakia
+		icon = GFX_focus_generic_attack_slovakia
+		x = 1
+		y = 1
+		cost = 5
+		relative_position_id = HUN_esoteric_path
+		prerequisite = {
+			focus = HUN_esoteric_path
+		}
+		available = {
+			owns_state = 70
+			
+			
+		}
+		completion_reward = {
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = HUN_purify_transylvania
+		icon = GFX_focus_GER_subjugate_romanian_economy
+		cost = 5
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = HUN_esoteric_path
+		}
+		available = {
+			owns_state = 83
+		}
+		relative_position_id = HUN_esoteric_path
+		completion_reward = { 
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = HUN_autocratic_path
+		icon = GFX_focus_hun_elect_a_king
+		cost = x
+		relative_position_id = HUN_path_selection
+		x = -8
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_path_selection
+		}
+		available = {
+			has_government = despotism
+		}
+		mutually_exclusive = {
+			focus = HUN_democratic_reforms
+			focus = HUN_fascist_path
+			focus = HUN_national_socialist_path
+		}
+		completion_reward = { 
+			add_stability = 0.2
+			add_war_support = 0.2
+			add_popularity = {
+				ideology = despotism
+				popularity = 0.2
+			}
+		}
+	}
+	focus = {
+		id = HUN_crown_the_regent
+		icon = GFX_focus_hun_elect_a_king
+		cost = x
+		relative_position_id = HUN_autocratic_path
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_autocratic_path
+		}
+		
+		completion_reward = { 
+			add_stability = 0.2
+			
+			
+		}
+	}
+	focus = {
+		id = HUN_prepare_for_the_inevitable
+		icon = GFX_focus_HUN_the_szekel_command
+		cost = 5
+		x = 26
+		y = 0
+		completion_reward = {
+			set_temp_variable = {
+				debt_temp = 1.0
+			}
+			econ_national_debt_change = yes
+		 }
+	}
+	focus = {
+		id = HUN_construct_the_arpad_line
+		icon = GFX_goal_fortify_the_westwall
+		x = 1
+		y = 1
+		relative_position_id = HUN_prepare_for_the_inevitable
+		cost = 15
+		prerequisite = {
+			focus = HUN_prepare_for_the_inevitable
+		}
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			1288 = {
+				is_fully_controlled_by = ROOT
+			}
+			1289 = {
+				is_fully_controlled_by = ROOT
+			}
+			76 = {
+				is_fully_controlled_by = ROOT
+			}
+			771 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			
+			army_experience = 25
+			custom_effect_tooltip = "############################"
+			custom_effect_tooltip = "We will fortify our Transylvanian borders"
+
+			hidden_effect = {
+					
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 18187
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 18187
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 727
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 727
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9685
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9685
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 711
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 711
+						}
+					}
+				}
+					
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3689
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 3689
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9668
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9668
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 18169
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 18169
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9670
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9670
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1289 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 16161
+							}
+						}
+					}
+
+					1289 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 16161
+						}
+					}
+				}
+				IF = {
+					limit = {
+						1288 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9672
+							}
+						}
+					}
+
+					1288 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 9672
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 6711
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 5
+						    instant_build = yes
+						    province = 6711
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 6714
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 6714
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3709
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 3709
+						}
+					}
+				}
+				IF = {
+					limit = {
+						76 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 3696
+							}
+						}
+					}
+
+					76 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 3696
+						}
+					}
+				}
+				IF = {
+					limit = {
+						154 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 11659
+							}
+						}
+					}
+
+					154 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 11659
+						}
+					}
+				}
+				IF = {
+					limit = {
+						711 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 9656
+							}
+						}
+					}
+
+					711 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 9656
+						}
+					}
+				}
+				IF = {
+					limit = {
+						711 = {
+							free_building_slots = {
+								building = bunker
+								size > 1
+								province = 679
+							}
+						}
+					}
+
+					711 = {
+						add_building_construction = {
+						    type = bunker
+						    level = 3
+						    instant_build = yes
+						    province = 679
+						}
+					}
+				}
+			}
+
+
+		}
+	}
+	focus = {
+		id = HUN_for_felvidek
+		icon = GFX_focus_generic_attack_slovakia
+		cost = 5
+		x = -1
+		y = 1
+		relative_position_id = HUN_prepare_for_the_inevitable
+		prerequisite = {
+			focus = HUN_prepare_for_the_inevitable
+		}
+		completion_reward = { 
+				add_ideas = HUN_for_felvidek
+		}
+	}
+	focus = {
+		id = HUN_for_erdely
+		icon = GFX_focus_generic_attack_romania
+		cost = 5
+		x = 1
+		y = 1
+		relative_position_id = HUN_for_felvidek
+		prerequisite = {
+			focus = HUN_for_felvidek
+			
+		}
+		prerequisite = {
+			focus = HUN_construct_the_arpad_line
+		}
+		completion_reward = { 
+			add_ideas = HUN_for_erdely
+		}
+	}
+	
+
+}
