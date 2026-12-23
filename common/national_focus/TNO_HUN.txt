@@ -25,6 +25,7 @@ focus_tree = {
 		}
 	}
 
+
 	focus = {
 		id = HUN_national_socialist_path
 		icon = GFX_focus_HUN_wherever_the_cross_points
@@ -1002,6 +1003,171 @@ focus_tree = {
 		relative_position_id = HUN_esoteric_path
 		completion_reward = { 
 			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = HUN_the_fate_of_the_conquered
+		icon = GFX_focus_HUN_carrying_on_arpads_legacy
+		text = HUN_the_fate_of_the_conquered
+		relative_position_id = HUN_esoteric_path
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = {
+			focus = HUN_purify_slovakia
+		}
+		prerequisite = {
+			focus = HUN_purify_transylvania
+		}
+	}
+	focus = {
+		id = HUN_extraction_path
+		icon = GFX_focus_generic_economic_recovery
+		text = HUN_extraction_path
+		relative_position_id = HUN_the_fate_of_the_conquered
+		x = -1
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_the_fate_of_the_conquered
+		}
+		mutually_exclusive = {
+			focus = HUN_paranoia_path
+		}
+		completion_reward = {
+			set_temp_variable = { gdp_growth_temp = 0.5 }
+			econ_gdp_growth_change = yes
+			add_ideas = HUN_extraction_burden
+			add_stability = -0.10
+			add_political_power = -75
+		}
+	}
+	focus = {
+		id = HUN_expand_extraction
+		icon = GFX_focus_generic_industry_2
+		text = HUN_expand_extraction
+		relative_position_id = HUN_extraction_path
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_extraction_path
+		}
+		completion_reward = {
+			set_temp_variable = { gdp_growth_temp = 0.3 }
+			econ_gdp_growth_change = yes
+			set_temp_variable = { debt_temp = 0.5 }
+			econ_national_debt_change = yes
+			add_political_power = -50
+		}
+	}
+	focus = {
+		id = HUN_intervene_for_heydrich
+		icon = GFX_focus_HUN_reenlist_the_sich_riflemen
+		text = HUN_intervene_for_heydrich
+		relative_position_id = HUN_extraction_path
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_extraction_path
+		}
+		available = {
+			has_global_flag = german_civil_war
+			HGR = {
+				exists = yes
+				is_at_war = yes
+				NOT = { has_capitulated = yes }
+			}
+		}
+		completion_reward = {
+			HGR = {
+				add_ideas = HUN_hungarian_aid
+			}
+			add_ideas = HUN_intervention_cost
+			set_temp_variable = { gdp_growth_temp = -0.2 }
+			econ_gdp_growth_change = yes
+			add_stability = -0.05
+			add_political_power = -100
+			country_event = {
+				id = HUN_esoteric.5
+				days = 1
+			}
+		}
+	}
+	focus = {
+		id = HUN_nuclear_program
+		icon = GFX_focus_generic_military_industry
+		text = HUN_nuclear_program
+		relative_position_id = HUN_expand_extraction
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = HUN_expand_extraction
+		}
+		completion_reward = {
+			set_temp_variable = { gdp_growth_temp = -0.3 }
+			econ_gdp_growth_change = yes
+			add_political_power = -100
+			add_tech_bonus = {
+				name = HUN_nuclear_research
+				bonus = 0.5
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+	focus = {
+		id = HUN_salvette_regina
+		icon = GFX_focus_HUN_carrying_on_arpads_legacy
+		text = HUN_salvette_regina
+		relative_position_id = HUN_nuclear_program
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_nuclear_program
+		}
+		completion_reward = {
+			country_event = {
+				id = HUN_esoteric.4
+				days = 1
+			}
+		}
+	}
+	focus = {
+		id = HUN_paranoia_path
+		icon = GFX_focus_generic_army_attack
+		text = HUN_paranoia_path
+		relative_position_id = HUN_the_fate_of_the_conquered
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_the_fate_of_the_conquered
+		}
+		mutually_exclusive = {
+			focus = HUN_extraction_path
+		}
+	}
+	focus = {
+		id = HUN_silence_the_inner_circle
+		icon = GFX_focus_generic_military_academy
+		text = HUN_silence_the_inner_circle
+		relative_position_id = HUN_paranoia_path
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HUN_paranoia_path
+		}
+		completion_reward = {
+			add_stability = -0.05
+			country_event = {
+				id = HUN_esoteric.1
+				days = 1
+			}
 		}
 	}
 

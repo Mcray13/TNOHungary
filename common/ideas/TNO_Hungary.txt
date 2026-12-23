@@ -64,6 +64,65 @@ ideas = {
 			modifier = {
 			}
 		}
+		HUN_extraction_burden = {
+			allowed = {
+				always = no
+			}
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.05
+			}
+		}
+		HUN_intervention_cost = {
+			allowed = {
+				always = no
+			}
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.10
+				army_org_factor = -0.05
+			}
+		}
+		HUN_hungarian_aid = {
+			allowed = {
+				always = no
+			}
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		HUN_succession_chaos = {
+			allowed = {
+				always = no
+			}
+			picture = generic_pp_unity_bonus
+			removal_cost = -1
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				stability_factor = -0.25
+				political_power_gain = -0.20
+				war_support_factor = -0.10
+			}
+		}
 		HUN_for_erdely = {
 			allowed = {
 				always = no
